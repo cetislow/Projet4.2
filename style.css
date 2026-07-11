@@ -1,0 +1,160 @@
+/* variables  */
+:root{
+    --primary: black ;
+    --background: #f5f5f5 ;
+    --write: #ffffff ;
+}
+
+/* reset  */
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ddd;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.filtre{
+    display: flex;
+   justify-content: center;
+   align-content: center;
+   gap: 15px;
+   flex-wrap: wrap;
+}
+
+button{
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    background-color: dimgrey;
+    border-radius: 50px;
+    transition: .4;
+}
+
+button:hover{
+    background-color: rgb(77, 114, 173);
+}
+
+/* titre  */
+#titre{
+    text-align: center;
+    color: rgb(77, 114, 173);
+   margin-top: 5px;
+   font-size: 30px;
+}
+
+/* gallerie grid  */
+.gallery{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px ;
+    padding: 30px;
+}
+
+/* image principal   */
+.featured{
+    grid-column: span 2;
+    grid-row: span 2;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    border-radius: 10px;
+}
+
+.featured img{
+    border-radius: 10px;
+    transition: .4s;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+
+.featured:hover .overlay{
+     opacity: 1;
+}
+
+
+/* autres images */ 
+.item{
+    overflow: hidden;
+    position: relative;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+
+.item img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: .4s;
+}
+
+
+
+.item img:hover{
+    transform: scale(1.2);
+    box-shadow: O 15px 35px rgba(0, 0, 0,.3);
+}  
+
+
+/* effet overlay */
+.overlay{
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .6);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    opacity: 0;
+    transition: .4s;
+}
+
+.item:hover .overlay{
+    opacity: 1;
+}
+
+
+
+responsive tablette 
+@media (max-width: 900px)  {
+    .galery{
+        grid-template-columns: repeat(2,1fr);
+    }
+} 
+
+responsive mobile 
+@media (max-width: 600px){
+    .galery{
+        grid-template-columns: 1fr
+    }
+
+    .featured{
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
+
